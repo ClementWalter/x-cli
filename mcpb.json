@@ -1,7 +1,7 @@
 {
   "display_name": "X (Twitter)",
   "description": "Read your X likes, bookmarks, home feed, threads, profiles and search from Claude.",
-  "long_description": "Read-only: the extension never posts, likes or follows.\n\n1. Sign in at https://x.com in Google Chrome (or Arc, Brave or Edge) on this Mac.\n2. Ask Claude, for example: \"what did I bookmark on X this week?\" or \"summarize this thread: https://x.com/…\". The extension reads your X session from the browser.\n3. The first time, macOS may ask whether to allow access to \"Chrome Safe Storage\": click Always Allow.\n\nIf several X accounts are signed in, tell Claude which handle to use, or fill the Account setting of this extension.",
+  "long_description": "Read-only: the extension never posts, likes or follows.\n\n1. Sign in at https://x.com in Google Chrome (or Arc, Brave, Edge or Dia) on this Mac.\n2. Ask Claude, for example: \"what did I bookmark on X this week?\" or \"summarize this thread: https://x.com/…\". The extension reads your X session from the browser.\n3. The first time, macOS may ask whether to allow access to \"Chrome Safe Storage\": click Always Allow.\n\nIf several X accounts are signed in, tell Claude which handle to use, or fill the Account setting of this extension.",
   "platforms": [
     "darwin"
   ],
@@ -23,7 +23,7 @@
     "rank": 50,
     "needs": [
       "An X account",
-      "Signed in at x.com in Chrome, Arc, Brave or Edge"
+      "Signed in at x.com in Chrome, Arc, Brave, Edge or Dia"
     ],
     "risk": "unofficial-api"
   }

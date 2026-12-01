@@ -8,7 +8,7 @@ Read-only: it never posts, likes or follows.
 
 Single-file Python CLI (`x_cli.py`, PEP 723, run with `uv`). It talks to the
 private GraphQL API of the x.com web app with the session of a signed-in
-Chromium browser (Chrome, Arc, Brave, Edge), decrypted from its cookie store
+Chromium browser (Chrome, Arc, Brave, Edge, Dia), decrypted from its cookie store
 with the macOS keychain key, so there is nothing to paste.
 
 ## Install

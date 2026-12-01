@@ -6,7 +6,7 @@ description: >
   whole threads by URL, user profiles, a user's posts, your home timeline (For
   You or Following), and search with X's operators. Read-only: it never posts,
   likes or follows. Talks to the private GraphQL API of the x.com web app with
-  the session of a signed-in Chrome/Arc/Brave/Edge, so there is nothing to
+  the session of a signed-in Chrome/Arc/Brave/Edge/Dia, so there is nothing to
   paste. Every read supports --json. Triggers: "my x likes", "my twitter
   bookmarks", "what did I bookmark on x", "read this tweet", "read this x
   thread", "search x for", "what is @someone posting", "x cli", "twitter cli".
@@ -26,7 +26,7 @@ is a PEP 723 `uv` script, so dependencies resolve on the first run.
 
 ## Authentication
 
-None to set up when you are signed in to x.com in Chrome, Arc, Brave or Edge:
+None to set up when you are signed in to x.com in Chrome, Arc, Brave, Edge or Dia:
 the `auth_token` and `ct0` cookies are decrypted from the browser's cookie store
 with the macOS keychain key (macOS may ask once to allow "Chrome Safe Storage":
 Always Allow).

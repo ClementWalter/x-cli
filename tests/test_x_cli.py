@@ -326,6 +326,26 @@ def test_timeline_sends_cursor():
 
 
 # --------------------------------------------------------------------------- #
+# Browser stores
+# --------------------------------------------------------------------------- #
+def test_cookie_sources_include_dia():
+    assert ("dia", "~/Library/Application Support/Dia/User Data/*/Cookies",
+            "Dia Safe Storage") in x_cli.COOKIE_SOURCES
+
+
+def test_browser_sessions_unlocks_dia_with_its_keychain_item(monkeypatch, tmp_path):
+    store = tmp_path / "Library/Application Support/Dia/User Data/Default/Cookies"
+    store.parent.mkdir(parents=True)
+    store.touch()
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr(x_cli, "_read_store", lambda path: [("auth_token", b"stub")])
+    asked = []
+    monkeypatch.setattr(x_cli, "_keychain_key", lambda service: asked.append(service) or None)
+    x_cli.browser_sessions("dia")
+    assert asked == ["Dia Safe Storage"]
+
+
+# --------------------------------------------------------------------------- #
 # Account selection
 # --------------------------------------------------------------------------- #
 SESSIONS = [{"browser": "chrome", "profile": "Default", "auth_token": "a", "ct0": "c"},

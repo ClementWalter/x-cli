@@ -18,7 +18,7 @@ Read-only by design. It speaks the private GraphQL API the x.com web app uses,
 as the signed-in user:
 
 * **Session**: the `auth_token` + `ct0` cookies, decrypted from a local
-  Chromium browser (Chrome/Arc/Brave/Edge) with the macOS keychain key, so
+  Chromium browser (Chrome/Arc/Brave/Edge/Dia) with the macOS keychain key, so
   nothing is pasted. `X_AUTH_TOKEN` / `X_CT0` override.
 * **Query ids and feature flags** rotate with every web deploy, so they are
   scraped from the live web bundle (main.js plus the lazily loaded chunks that
@@ -85,10 +85,11 @@ COOKIE_SOURCES = [
     ("arc", "~/Library/Application Support/Arc/User Data/*/Cookies", "Arc Safe Storage"),
     ("brave", "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Cookies", "Brave Safe Storage"),
     ("edge", "~/Library/Application Support/Microsoft Edge/*/Cookies", "Microsoft Edge Safe Storage"),
+    ("dia", "~/Library/Application Support/Dia/User Data/*/Cookies", "Dia Safe Storage"),
 ]
 
 NO_SESSION_MESSAGE = (
-    "Not signed in to X. Sign in at https://x.com in Chrome, Arc, Brave or Edge on this Mac, then retry: "
+    "Not signed in to X. Sign in at https://x.com in Chrome, Arc, Brave, Edge or Dia on this Mac, then retry: "
     "the session is read from the browser. If macOS asks to allow access to \"Chrome Safe Storage\" "
     "(or your browser's), click Always Allow. In a terminal: `x login`."
 )
@@ -851,7 +852,7 @@ def accounts(obj: Ctx, as_json):
     data.sort(key=lambda d: (d["browser"], d["profile"]))
     for d in data:
         rows.append(f"{d['browser']}\t{d['profile']}\t@{d['handle']}\t{d['user_id']}" + (f"\t{d['error']}" if d.get("error") else ""))
-    emit(rows or ["(no x.com session in Chrome, Arc, Brave or Edge)"], as_json, data)
+    emit(rows or ["(no x.com session in Chrome, Arc, Brave, Edge or Dia)"], as_json, data)
 
 
 @cli.command(epilog="\b\nExamples:\n  x whoami\n  x whoami --json")
