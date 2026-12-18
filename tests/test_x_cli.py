@@ -450,3 +450,11 @@ def test_thread_replies(run):
 
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-q", "-p", "no:cacheprovider"]))
+
+
+def test_login_manual_saves_pasted_session(monkeypatch, tmp_path):
+    monkeypatch.setattr(x_cli, "CONFIG_PATH", tmp_path / "config.json")
+    monkeypatch.setattr(x_cli, "auth_broker", lambda *a, **k: {})
+    monkeypatch.setattr(x_cli, "X", lambda *args, **kwargs: ViewerStub("someone"))
+    CliRunner().invoke(x_cli.cli, ["login", "--manual"], input="tok\nct\n")
+    assert json.loads((tmp_path / "config.json").read_text())["handle"] == "someone"

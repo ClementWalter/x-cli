@@ -803,6 +803,13 @@ class Ctx:
         log.info("using @%s from %s/%s", viewer["handle"], sess["browser"], sess["profile"])
         return clients[id(sess)], viewer
 
+    def login_manual(self, auth_token: str, ct0: str) -> dict:
+        """Save a session pasted from DevTools, for a machine with no browser to read."""
+        viewer = norm_user(X(auth_token, ct0, self.use_cache).viewer())
+        save_config({"auth_token": auth_token, "ct0": ct0, "user_id": viewer["id"],
+                     "handle": viewer["handle"], "browser": "manual", "profile": ""})
+        return viewer
+
 
 # --------------------------------------------------------------------------- #
 # CLI
@@ -827,11 +834,21 @@ def cli(ctx, account, no_cache, debug):
 
 
 # -- auth -------------------------------------------------------------------- #
-@cli.command(epilog="\b\nExamples:\n  x login\n  x login --account jack --source arc")
+@cli.command(epilog="\b\nExamples:\n  x login\n  x login --account jack --source arc\n  x login --manual")
 @click.option("--source", type=click.Choice([s[0] for s in COOKIE_SOURCES]), help="Only read this browser.")
+@click.option("--manual", is_flag=True,
+              help="Paste the auth_token and ct0 cookies (DevTools → Application → Cookies → x.com); "
+                   "for a machine without a browser.")
 @click.pass_obj
-def login(obj: Ctx, source):
-    """Import the x.com session from a signed-in browser and save it."""
+def login(obj: Ctx, source, manual):
+    """Import the x.com session from a signed-in browser, or pasted cookies, and save it."""
+    if manual:
+        # Hidden prompts keep the cookies out of argv and the shell history.
+        token = click.prompt("auth_token cookie", hide_input=True).strip()
+        ct0 = click.prompt("ct0 cookie", hide_input=True).strip()
+        v = obj.login_manual(token, ct0)
+        click.echo(f"signed in as @{v['handle']} ({v['id']}); saved to {CONFIG_PATH}")
+        return
     _, v = obj.login(obj.account, source)
     click.echo(f"signed in as @{v['handle']} ({v['id']}); saved to {CONFIG_PATH}")
 

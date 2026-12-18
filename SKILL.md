@@ -35,6 +35,7 @@ Always Allow).
 x accounts                       # every x.com session found in local browsers
 x login                          # import the session and save it (~/.config/x-cli/config.json, chmod 600)
 x login --account <handle>       # when several accounts are signed in
+x login --manual                 # no browser (a Linux box): paste the auth_token and ct0 cookies
 x --account <handle> likes       # act as one account for one call (or X_ACCOUNT=<handle>)
 x whoami                         # which account the CLI is using
 x auth-status --json             # where the saved session lives, no secrets
