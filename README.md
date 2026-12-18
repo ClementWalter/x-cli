@@ -17,6 +17,7 @@ with the macOS keychain key, so there is nothing to paste.
 uv run claudine/scripts/link_clis.py   # put `x` on $PATH
 x accounts                             # sessions found in local browsers
 x login                                # optional: save one (--account <handle> if several)
+x login --manual                       # no browser: paste the auth_token and ct0 cookies
 ```
 
 ## Usage
