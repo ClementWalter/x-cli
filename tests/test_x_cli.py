@@ -448,6 +448,17 @@ def test_thread_replies(run):
     assert [t["id"] for t in json.loads(out.output)["replies"]] == ["3"]
 
 
+def test_read_is_thread(run):
+    tweets = [tweet_result("1"), tweet_result("2", legacy={"in_reply_to_status_id_str": "1"})]
+    ans = {"data": {"threaded_conversation_with_injections_v2": {"instructions": page(tweets, None)}}}
+    out = run(["read", "https://x.com/jack/status/1", "--json"], {"TweetDetail": [ans]})
+    assert [t["id"] for t in json.loads(out.output)] == ["1", "2"]
+
+
+def test_read_is_not_listed_in_help():
+    assert "  read " not in CliRunner().invoke(x_cli.cli, ["--help"]).output
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-q", "-p", "no:cacheprovider"]))
 
