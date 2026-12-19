@@ -1034,6 +1034,12 @@ def thread(obj: Ctx, tweet_ref, replies, as_json, as_raw):
     emit(rows, as_json, out, data, as_raw)
 
 
+# Hidden so --help lists one reader; agents guessing `read <url>` still land on `thread`.
+cli.add_command(click.Command(
+    "read", callback=thread.callback, params=thread.params, help=thread.help, epilog=thread.epilog, hidden=True,
+))
+
+
 @cli.command(epilog="\b\nExamples:\n  x user jack\n  x user @jack https://x.com/elonmusk --json")
 @click.argument("handles", nargs=-1, required=True)
 @JSON
